@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=auto">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; worker-src 'self' blob: data:; connect-src 'self' blob: data:; img-src * data: blob:; style-src 'self' 'unsafe-inline';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:; worker-src blob: data:; connect-src 'self' blob: data:; img-src * data: blob:; style-src 'self' 'unsafe-inline';">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,8 +13,7 @@
 <meta name="theme-color" content="#10b981">
 <meta name="description" content="Painel Financeiro Familiar Vasconcelos/Arcanjo">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
-<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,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">
 <title>Painel Financeiro — Vasconcelos/Arcanjo</title>
 
 <!-- Fonts: using local system fallbacks for full offline support -->
@@ -3529,6 +3528,58 @@ function _runInit(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){setTimeout(_runInit,0);});}else{setTimeout(_runInit,0);}
 
+// u2500u2500 KEYBOARD AWARE u2014 iOS WKWebView / Dynamic Island u2500u2500
+// Corrige campo de input sumindo atras do teclado virtual ou da Dynamic Island.
+// Usa visualViewport API: unico mecanismo confiavel no WKWebView para detectar
+// a altura real do teclado sem depender de innerHeight (que nao muda no iOS).
+function _setupKeyboardAware(){
+  if(!window.visualViewport)return;
+  var vv=window.visualViewport;
+  var _kbH=0;
+  function _applyKb(){
+    var raw=window.innerHeight-vv.height-vv.offsetTop;
+    var kbH=Math.max(0,Math.round(raw));
+    if(Math.abs(kbH-_kbH)<50)return;
+    _kbH=kbH;
+    var open=kbH>80;
+    var modals=document.querySelectorAll(".modal");
+    for(var i=0;i<modals.length;i++){
+      if(open){
+        modals[i].style.bottom=kbH+"px";
+        modals[i].style.maxHeight=(vv.height-8)+"px";
+      }else{
+        modals[i].style.bottom="";
+        modals[i].style.maxHeight="";
+      }
+    }
+    var ab=document.querySelector(".auth-box");
+    if(ab){ab.style.maxHeight=open?(vv.height-32)+"px":"";}
+    if(open){
+      setTimeout(function(){
+        var el=document.activeElement;
+        if(el&&el.tagName&&/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)){
+          try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}
+        }
+      },120);
+    }
+  }
+  vv.addEventListener("resize",_applyKb);
+  vv.addEventListener("scroll",_applyKb);
+  document.addEventListener("focusin",function(e){
+    var el=e.target;
+    if(!el||!/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))return;
+    if(!el.closest(".overlay")&&!el.closest("#authScreen"))return;
+    setTimeout(function(){
+      try{el.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}
+    },350);
+  });
+}
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",_setupKeyboardAware);
+}else{
+  _setupKeyboardAware();
+}
+
 /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
    PROFILE / USER MANAGEMENT
 \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
@@ -4446,13 +4497,5 @@ var QRCode=function(t){"use strict";var r,e=function(){return"function"==typeof 
 </div>
 <!-- ÁREA DE IMPRESSÃO — overlay visual position:fixed cobrindo tudo -->
 
-<script>
-if('serviceWorker' in navigator){
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('sw.js')
-      .catch(function(e){console.log('SW:',e);});
-  });
-}
-</script>
 </body>
 </html>
